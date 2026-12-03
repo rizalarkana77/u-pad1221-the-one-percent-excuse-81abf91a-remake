@@ -11,6 +11,21 @@ import { join } from "node:path";
 const excuseLine =
   "I'm at 1%, so I'm using my last breath to start a Windows update instead of saving your file.";
 
+// A tiny self-description the program prints alongside the line, so a
+// human reading the run log can see what was written without opening
+// the output file. It deliberately restates the budget idea in words:
+// one percent, spent on an update, not on the user's file.
+function describeEntry(line: string): string {
+  const words = line.split(" ").length;
+  const hasPercent = line.includes("1%");
+  const mentionsUpdate = /update/i.test(line);
+  return [
+    `words=${words}`,
+    `mentions 1%=${hasPercent ? "yes" : "no"}`,
+    `mentions update=${mentionsUpdate ? "yes" : "no"}`,
+  ].join(", ");
+}
+
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "output";
 mkdirSync(outputDir, { recursive: true });
 const targetPath = join(outputDir, "entry.txt");
@@ -44,3 +59,4 @@ if (raw.length !== byteCount || raw[raw.length - 1] === 0x0a) {
 console.log(
   `entry.txt written and verified: ${onDisk.length} chars, ${byteCount} bytes — ${onDisk}`,
 );
+console.log(`entry profile: ${describeEntry(onDisk)}`);

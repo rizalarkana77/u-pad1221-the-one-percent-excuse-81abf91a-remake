@@ -23,6 +23,12 @@ That gives the excuse a voice and a choice: the battery was not empty,
 it was spent — on an update, not on your file. The pain is universal,
 the setup is zero, and the punchline lands in a single beat.
 
+There is a second layer, too: an update is the one betrayal the user
+cannot argue with. A dead battery is physics, but a forced restart is
+a decision, and the laptop makes it with its very last breath. That is
+why the line says "my last breath" instead of "my last percent" twice —
+the percent is the budget, the breath is the drama.
+
 ## Verification
 
 ```sh
